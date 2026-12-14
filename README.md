@@ -19,4 +19,3 @@ Open http://localhost:3000.
 - `lib/utils.ts` — class name utility for reusable Tailwind components
 
 The cart is stored locally in the browser. Checkout is a front-end demo; connect a payment provider, verified product inventory, shipping rates, and order backend before accepting real orders. Product prices, reviews and fulfilment details are illustrative starter content. Product photography loads from Unsplash.
-

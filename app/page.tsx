@@ -1,0 +1,43 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, Gift, Heart, Leaf, ShieldCheck, Sparkles, Truck } from "lucide-react";
+import { motion } from "framer-motion";
+import { products, collections } from "@/lib/products";
+import { ProductCard } from "@/components/product-card";
+
+const categories = ["All pieces", "Mangalsutra", "Bangles", "Necklaces", "Bracelets", "Rings"];
+
+export default function Home() {
+  const [activeCategory, setActiveCategory] = useState("All pieces");
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+  const visibleProducts = useMemo(() => activeCategory === "All pieces" ? products.slice(0, 6) : products.filter((product) => product.category === activeCategory), [activeCategory]);
+
+  return <main>
+    <section className="hero" aria-label="Areez jewellery collection">
+      <div className="hero-image" />
+      <div className="hero-shade" />
+      <div className="hero-copy"><span className="hero-kicker"><i /> THE FESTIVE HEIRLOOM EDIT <i /></span><h1>Little things.<br /><em>Lasting</em> stories.</h1><p>Jewellery that feels like you—made for the moments you keep, and the ones still to come.</p><div className="hero-actions"><a className="hero-button" href="#collections">Discover the collection <ArrowRight size={16} /></a><span>Thoughtfully made in India</span></div></div>
+      <div className="hero-caption"><span>01 / 04</span><span>THE EVERYDAY HEIRLOOM</span><div className="hero-progress"><i /></div></div>
+      <a href="#collections" className="hero-scroll" aria-label="Scroll to collections"><ArrowDown size={16} /></a>
+      <div className="hero-seal"><span>MADE WITH<br />MEANING</span><Sparkles size={16} /></div>
+    </section>
+
+    <section className="trust-strip" aria-label="Our promises"><div><Truck /><span><b>Free shipping</b><small>Across India, always</small></span></div><div><ShieldCheck /><span><b>Made to be cherished</b><small>Quality you can feel</small></span></div><div><Gift /><span><b>Ready to gift</b><small>Beautifully boxed</small></span></div><div><Heart /><span><b>Loved by 30,000+</b><small>Stories shared with us</small></span></div></section>
+
+    <section className="collection-section section-pad" id="collections"><div className="section-heading"><div><span className="eyebrow">A LITTLE SOMETHING FOR EVERY YOU</span><h2>Find your <em>forever</em> piece.</h2></div><a href="#shop" className="text-link">Explore all collections <ArrowRight size={15} /></a></div><div className="collection-grid">{collections.map((collection, index) => <motion.a href="#shop" className={`collection-card collection-${index + 1}`} key={collection.name} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * .08, duration: .55 }}><img src={collection.image} alt={`${collection.name} jewellery collection`} loading="lazy" /><div className="collection-overlay" /><div className="collection-info"><span>{collection.label}</span><h3>{collection.name}</h3><small>{collection.count} <ArrowUpRight size={13} /></small></div></motion.a>)}</div></section>
+
+    <section className="bestsellers section-pad" id="shop"><div className="section-heading shop-heading"><div><span className="eyebrow">THE PIECES YOU COME BACK TO</span><h2>Beloved, <em>by you.</em></h2></div><p>A few little favourites, chosen for everyday magic.</p></div><div className="filter-row" role="tablist" aria-label="Filter products">{categories.map((category) => <button key={category} role="tab" aria-selected={activeCategory === category} className={activeCategory === category ? "active" : ""} onClick={() => setActiveCategory(category)}>{category}</button>)}</div><div className="product-grid">{visibleProducts.map((product, index) => <ProductCard key={product.id} product={product} index={index} />)}</div><Link href="#shop" className="outline-cta">Explore the full collection <ArrowRight size={15} /></Link></section>
+
+    <section className="story-band" id="story"><div className="story-image"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85" alt="Gold jewellery crafted with care" loading="lazy" /><span className="story-image-note">AN HEIRLOOM IN THE MAKING · 01</span></div><div className="story-copy"><span className="eyebrow">A NOTE FROM AREEZ</span><h2>Made for the<br />way <em>you shine.</em></h2><p>We believe the most meaningful jewellery isn’t saved for someday. It’s the piece you reach for on an ordinary Tuesday. The gift that says everything. The small reminder of who you are.</p><p>Every Areez piece is thoughtfully chosen to bring a little more beauty to the everyday—with the details, quality, and care you deserve.</p><a href="#collections" className="text-link">The Areez point of view <ArrowRight size={15} /></a><div className="story-signature">With love, <span>Areez</span></div></div></section>
+
+    <section className="offer-band"><div className="offer-ornament">✳</div><div className="offer-content"><span className="eyebrow">A LITTLE WELCOME FROM US</span><h2>Your first Areez moment.<br /><em>On us.</em></h2><p>Enjoy ₹75 off your first prepaid order. A little reason to say yes to the piece you love.</p><a href="#shop" className="offer-link">Use code <b>AREEZ75</b> <ArrowRight size={15} /></a></div><div className="offer-image"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1000&q=85" alt="Delicate gold jewellery in warm light" loading="lazy" /></div><Sparkles className="offer-sparkle" size={20} /></section>
+
+    <section className="newsletter section-pad"><div><span className="eyebrow">A LITTLE GLOW IN YOUR INBOX</span><h2>Notes worth <em>opening.</em></h2><p>New arrivals, thoughtful stories, and a welcome treat for your first order.</p></div>{subscribed ? <div className="subscribed-note"><Check size={18} /> You’re on the list. Watch this space.</div> : <form className="newsletter-form" onSubmit={(event) => { event.preventDefault(); if (email.includes("@")) setSubscribed(true); }}><label className="sr-only" htmlFor="newsletter-email">Email address</label><input id="newsletter-email" type="email" required placeholder="Your email address" value={email} onChange={(event) => setEmail(event.target.value)} /><button type="submit" aria-label="Subscribe"><ArrowRight size={18} /></button><small>By subscribing, you agree to receive occasional notes from Areez.</small></form>}</section>
+
+    <section className="journal-strip"><Leaf size={15} /><span>A little less rush. A little more meaning.</span><i>✦</i><span>Considered pieces, for considered living.</span><i>✦</i><span>Made to become part of your story.</span></section>
+    <footer className="footer"><div className="footer-main"><div className="footer-brand"><Link href="/" className="wordmark"><span>AREEZ</span><small>JEWELS · EST. 2025</small></Link><p>Thoughtfully chosen jewellery for the moments that make you, you.</p><div className="social-links"><a href="#story" aria-label="Instagram">ig</a><a href="#story" aria-label="Pinterest">p</a><a href="mailto:hello@areezjewels.in" aria-label="Email">✉</a></div></div><div><span className="eyebrow">EXPLORE</span><a href="#shop">Shop all</a><a href="#collections">Mangalsutras</a><a href="#collections">Bangles</a><a href="#collections">Necklaces</a><a href="#collections">Gifts under ₹999</a></div><div><span className="eyebrow">HERE TO HELP</span><a href="mailto:hello@areezjewels.in">Contact us</a><a href="#policies">Shipping & delivery</a><a href="#policies">Returns & exchanges</a><a href="#policies">Care guide</a><a href="#policies">FAQs</a></div><div className="footer-note"><span className="eyebrow">A NOTE ON AREEZ</span><p>Our pieces are made for the life you live. Keep them close, care for them gently, and let them gather stories.</p><a href="#story" className="text-link">Read our story <ArrowRight size={14} /></a></div></div><div className="footer-bottom"><span>© 2025 Areez Jewels. Made with care in India.</span><div><a href="#policies">Privacy</a><a href="#policies">Terms</a><a href="#policies">Instagram ↗</a></div><span>INR ₹ · India</span></div><div className="seo-footer" id="policies"><h2>Jewellery for every story, at Areez</h2><p>Discover mangalsutra designs, gold-plated bangles, delicate necklaces, rings and earrings for women. Shop modern mangalsutras, daily wear jewellery, festive sets, adjustable rings, bracelets and thoughtful gifts under ₹1,000 at Areez Jewels.</p></div></footer>
+  </main>;
+}
